@@ -2,12 +2,14 @@ import { Controller, Get, Post, Body, Param, UsePipes } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { CreateUserDto } from 'src/users/dtos/CreateUser.dto';
 import { ZodValidationPipe } from '@anatine/zod-nestjs';
+import { UsersService } from 'src/users/services/users/users.service';
 
 @Controller('users')
 export class UsersController {
+  constructor(private userService: UsersService) {}
   @Get()
   getUsers() {
-    return { username: 'Anson', email: 'anson@anson.com' };
+    return this.userService.fetchUsers();
   }
 
   @Get('posts')
